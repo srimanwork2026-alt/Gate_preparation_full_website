@@ -1,0 +1,1196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1c">
+<title>GATE COMMAND CENTER | Your Mission Starts Here</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --bg:#080e1c;
+  --panel:#101a2d;
+  --panel2:#14213a;
+  --blue:#438cff;
+  --cyan:#36d9f5;
+  --text:#edf4ff;
+  --muted:#8797b2;
+  --border:rgba(255,255,255,.08);
+  --green:#37d69b;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:255px;
+  position:fixed;
+  inset:0 auto 0 0;
+  background:#0b1324;
+  border-right:1px solid var(--border);
+  padding:27px 17px;
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 10px 30px;
+}
+
+.logo-icon {
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,#438cff,#36d9f5);
+  color:white;font-size:21px;
+  box-shadow:0 5px 25px #438cff44;
+}
+
+.logo h2 {
+  font-family:"Space Grotesk";
+  font-size:18px;
+  letter-spacing:-.6px;
+}
+
+.logo span {color:var(--cyan)}
+
+.nav-label {
+  color:#64748b;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  padding:18px 12px 10px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 13px;
+  color:var(--muted);
+  border-radius:10px;
+  margin-bottom:4px;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+  cursor:pointer;
+}
+
+.nav-item i {width:17px;text-align:center}
+
+.nav-item:hover,.nav-item.active {
+  color:white;
+  background:linear-gradient(90deg,#438cff26,#438cff08);
+}
+
+.nav-item.active {
+  border-left:3px solid var(--blue);
+}
+
+.sidebar-bottom {margin-top:auto}
+
+.motivation-card {
+  background:linear-gradient(145deg,#18345a,#12213a);
+  border:1px solid #438cff35;
+  padding:18px;
+  border-radius:15px;
+}
+
+.motivation-card i {color:#ffd36b;font-size:20px}
+.motivation-card h4 {font-size:13px;margin:12px 0 7px}
+.motivation-card p {
+  font-size:11px;color:#a8bbd7;line-height:1.7;
+}
+
+/* MAIN */
+
+.main {
+  margin-left:255px;
+  width:calc(100% - 255px);
+  padding:27px 38px 50px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.breadcrumb {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.breadcrumb strong {color:white}
+
+.top-actions {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.date {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.profile {
+  width:38px;height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#438cff,#36d9f5);
+  display:grid;place-items:center;
+  font-weight:800;
+}
+
+.menu-toggle {
+  display:none;
+  background:var(--panel);
+  color:white;border:1px solid var(--border);
+  padding:10px 13px;border-radius:9px;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(110deg,#12294b,#10213a 60%,#142d50);
+  border:1px solid #438cff35;
+  border-radius:20px;
+  padding:38px 36px;
+  margin-bottom:26px;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:330px;height:330px;
+  border:1px solid #5b9fff22;
+  border-radius:50%;
+  right:7%;top:-170px;
+  box-shadow:0 0 0 35px #5b9fff09,
+             0 0 0 75px #5b9fff07;
+}
+
+.hero-content {position:relative;z-index:2;max-width:600px}
+
+.hero-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#72d8ff;
+  background:#438cff20;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+}
+
+.hero h1 {
+  font-family:"Space Grotesk";
+  font-size:clamp(30px,4vw,46px);
+  line-height:1.13;
+  margin:19px 0 12px;
+  letter-spacing:-1.8px;
+}
+
+.hero h1 span {
+  background:linear-gradient(90deg,#61a5ff,#4de2ef);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:#a9bdd8;
+  font-size:13px;
+  line-height:1.8;
+  max-width:470px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  margin-top:24px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:12px 18px;
+  border:0;border-radius:9px;
+  font-weight:700;font-size:12px;
+  transition:.2s;
+}
+
+.btn-primary {
+  color:white;
+  background:linear-gradient(100deg,#438cff,#2872e7);
+  box-shadow:0 5px 20px #438cff35;
+}
+
+.btn-primary:hover {transform:translateY(-2px)}
+
+.btn-outline {
+  background:#ffffff0c;
+  color:white;
+  border:1px solid #ffffff20;
+}
+
+.btn-outline:hover {background:#ffffff18}
+
+/* STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:34px;
+}
+
+.stat-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:14px;
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat-icon {
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  background:#438cff18;
+  color:#63a7ff;
+  border-radius:10px;
+}
+
+.stat-number {
+  font-family:"Space Grotesk";
+  font-size:28px;
+  font-weight:800;
+  margin:13px 0 4px;
+}
+
+.stat-sub {font-size:10px;color:var(--muted)}
+
+/* SECTIONS */
+
+.section {margin-top:35px;scroll-margin-top:20px}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.section-heading h2 {
+  font-family:"Space Grotesk";
+  font-size:20px;
+  letter-spacing:-.5px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.text-button {
+  color:#6eaeff;
+  background:none;border:0;
+  font-size:11px;font-weight:700;
+}
+
+/* SUBJECT GRID */
+
+.subject-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.subject-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:15px;
+  transition:.25s;
+  position:relative;
+  overflow:hidden;
+}
+
+.subject-card:hover {
+  border-color:#438cff80;
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #0003;
+}
+
+.subject-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.subject-icon {
+  width:43px;height:43px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-size:19px;
+}
+
+.icon-blue {background:#438cff20;color:#62a4ff}
+.icon-purple {background:#a27bff20;color:#b69aff}
+.icon-green {background:#37d69b20;color:#37d69b}
+.icon-orange {background:#ffac5420;color:#ffac54}
+.icon-pink {background:#ff71aa20;color:#ff71aa}
+.icon-cyan {background:#36d9f520;color:#36d9f5}
+
+.card-menu {
+  background:none;border:0;color:#8192ad;
+  padding:6px;
+}
+
+.subject-card h3 {
+  font-size:14px;
+  margin:17px 0 7px;
+}
+
+.subject-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  min-height:35px;
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  margin:17px 0 8px;
+  color:#9cacc3;
+}
+
+.progress-bar {
+  height:5px;
+  background:#ffffff12;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  border-radius:10px;
+  background:linear-gradient(90deg,#438cff,#36d9f5);
+}
+
+.card-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:18px;
+}
+
+.open-link {
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  color:#75b2ff;
+}
+
+.edit-link {
+  color:#8394ad;
+  border:0;background:none;
+  font-size:11px;
+}
+
+/* QUICK ACCESS */
+
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.quick-card {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--panel);
+  transition:.2s;
+}
+
+.quick-card:hover {
+  background:var(--panel2);
+  border-color:#438cff70;
+}
+
+.quick-card i {
+  color:#65a9ff;
+  font-size:20px;
+}
+
+.quick-card h4 {font-size:12px}
+.quick-card p {font-size:10px;color:var(--muted);margin-top:5px}
+
+/* QUOTE */
+
+.quote {
+  margin-top:35px;
+  padding:26px;
+  border-radius:15px;
+  background:linear-gradient(100deg,#142b4c,#111e34);
+  border:1px solid #438cff30;
+  text-align:center;
+}
+
+.quote i {color:#65a9ff;font-size:21px}
+.quote h3 {
+  font-family:"Space Grotesk";
+  font-size:18px;
+  margin:13px 0;
+}
+.quote p {color:var(--muted);font-size:11px}
+
+/* MODAL */
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:200;
+  padding:20px;
+}
+
+.modal-backdrop.show {display:flex}
+
+.modal {
+  background:#111d32;
+  border:1px solid #ffffff1a;
+  border-radius:17px;
+  width:100%;
+  max-width:440px;
+  padding:25px;
+}
+
+.modal h2 {
+  font-family:"Space Grotesk";
+  font-size:19px;
+  margin-bottom:20px;
+}
+
+.form-group {margin-bottom:15px}
+.form-group label {
+  display:block;
+  font-size:11px;
+  color:#aabbd2;
+  margin-bottom:7px;
+}
+
+.form-group input,.form-group select {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ffffff1a;
+  background:#0b1425;
+  color:white;
+  outline:none;
+}
+
+.form-group input:focus {border-color:var(--blue)}
+
+.modal-buttons {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.modal-buttons button {flex:1}
+
+/* FOOTER */
+
+footer {
+  margin-top:45px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  color:#71819a;
+  font-size:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+  .subject-grid {grid-template-columns:repeat(2,1fr)}
+  .quick-grid {grid-template-columns:repeat(2,1fr)}
+  .stats {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:750px) {
+  .sidebar {
+    transform:translateX(-100%);
+    transition:.3s;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {
+    margin-left:0;
+    width:100%;
+    padding:20px 16px 35px;
+  }
+  .menu-toggle {display:block}
+  .topbar {gap:10px}
+  .date {display:none}
+  .hero {padding:28px 22px}
+  .hero h1 {font-size:32px}
+  .subject-grid {grid-template-columns:1fr}
+  .quick-grid {grid-template-columns:1fr 1fr}
+  footer {gap:12px;flex-wrap:wrap}
+}
+
+@media(max-width:400px) {
+  .stats {grid-template-columns:1fr 1fr}
+  .quick-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+    <h2>GATE <span>COMMAND</span></h2>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+
+  <a class="nav-item active" href="#dashboard">
+    <i class="fa-solid fa-house"></i> Dashboard
+  </a>
+
+  <a class="nav-item" href="#subjects">
+    <i class="fa-solid fa-book-open"></i> All Subjects
+  </a>
+
+  <a class="nav-item" href="#quick">
+    <i class="fa-solid fa-rocket"></i> Quick Access
+  </a>
+
+  <div class="nav-label">PREPARATION</div>
+
+  <a class="nav-item" href="#subjects">
+    <i class="fa-solid fa-code"></i> GATE Computer Science
+  </a>
+
+  <a class="nav-item" href="#quick">
+    <i class="fa-solid fa-brain"></i> Practice & PYQs
+  </a>
+
+  <a class="nav-item" href="#motivation">
+    <i class="fa-solid fa-fire"></i> Motivation
+  </a>
+
+  <div class="sidebar-bottom">
+    <div class="motivation-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>YOUR FUTURE IS BUILT TODAY.</h4>
+      <p>Consistency beats temporary motivation. One topic, one problem, one day at a time.</p>
+    </div>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="dashboard">
+
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px">
+      <button class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="breadcrumb">
+        WORKSPACE / <strong>DASHBOARD</strong>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="date" id="todayDate"></div>
+      <div class="profile">G</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <i class="fa-solid fa-circle"></i>
+        YOUR GATE PREPARATION HQ
+      </div>
+
+      <h1>THINK BIG.<br><span>PREPARE SMART.</span><br>MAKE IT HAPPEN.</h1>
+
+      <p>
+        Your personal GATE preparation command center.
+        Every subject, every resource and every learning journey
+        — organized in one place.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="scrollSubjects()">
+          <i class="fa-solid fa-book-open"></i>
+          EXPLORE SUBJECTS
+        </button>
+
+        <button class="btn btn-outline" onclick="openModal()">
+          <i class="fa-solid fa-plus"></i>
+          ADD WEBSITE
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+
+    <div class="stat-card">
+      <div class="stat-top">
+        TOTAL SUBJECTS
+        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+      </div>
+      <div class="stat-number" id="totalSubjects">13</div>
+      <div class="stat-sub">Your complete GATE syllabus</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        LINKED WEBSITES
+        <div class="stat-icon"><i class="fa-solid fa-link"></i></div>
+      </div>
+      <div class="stat-number" id="linkedCount">0</div>
+      <div class="stat-sub">Dedicated subject resources</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        COMPLETED SUBJECTS
+        <div class="stat-icon"><i class="fa-solid fa-check"></i></div>
+      </div>
+      <div class="stat-number" id="completedCount">0</div>
+      <div class="stat-sub">Preparation milestones</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        OVERALL PROGRESS
+        <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+      </div>
+      <div class="stat-number" id="overallProgress">0%</div>
+      <div class="stat-sub">Your preparation journey</div>
+    </div>
+
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="section" id="subjects">
+
+    <div class="section-heading">
+      <div>
+        <h2><i class="fa-solid fa-layer-group" style="color:#61a5ff"></i> Subject Headquarters</h2>
+        <p>Each subject has its own dedicated learning website.</p>
+      </div>
+
+      <button class="btn btn-primary" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i> Add Subject
+      </button>
+    </div>
+
+    <div class="subject-grid" id="subjectGrid"></div>
+
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <section class="section" id="quick">
+
+    <div class="section-heading">
+      <div>
+        <h2><i class="fa-solid fa-rocket" style="color:#61a5ff"></i> Quick Access</h2>
+        <p>Important GATE resources at your fingertips.</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+
+      <a class="quick-card" href="https://gate2026.iitg.ac.in/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <div><h4>GATE Official</h4><p>Official examination portal</p></div>
+      </a>
+
+      <a class="quick-card" href="https://gateoverflow.in/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-comments"></i>
+        <div><h4>GATE Overflow</h4><p>Questions and discussions</p></div>
+      </a>
+
+      <a class="quick-card" href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-laptop-code"></i>
+        <div><h4>GeeksforGeeks</h4><p>CS concepts and practice</p></div>
+      </a>
+
+      <a class="quick-card" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-youtube"></i>
+        <div><h4>Video Learning</h4><p>Lectures and tutorials</p></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- MOTIVATION -->
+  <section class="quote" id="motivation">
+    <i class="fa-solid fa-quote-left"></i>
+    <h3>DON'T JUST DREAM ABOUT THE RANK.<br>BUILD THE DISCIPLINE THAT EARNS IT.</h3>
+    <p>Every expert was once a beginner who refused to quit.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 GATE COMMAND CENTER</span>
+    <span>DESIGNED FOR FOCUS. BUILT FOR SUCCESS.</span>
+  </footer>
+
+</main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+
+    <h2 id="modalTitle">Add Subject Website</h2>
+
+    <div class="form-group">
+      <label>Subject Name</label>
+      <input id="subjectName" placeholder="Example: Graph Theory">
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <input id="subjectDesc" placeholder="Example: Complete Graph Theory lessons">
+    </div>
+
+    <div class="form-group">
+      <label>Website URL</label>
+      <input id="subjectUrl" placeholder="https://yourwebsite.github.io/">
+    </div>
+
+    <div class="form-group">
+      <label>Preparation Progress (%)</label>
+      <input id="subjectProgress" type="number" min="0" max="100" value="0">
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSubject()">Save Website</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* =====================================
+   GATE COMMAND CENTER
+   SUBJECT DATABASE
+===================================== */
+
+const defaultSubjects = [
+  {
+    name:"Engineering Mathematics",
+    desc:"Linear Algebra, Calculus and Probability",
+    url:"",
+    progress:0,
+    icon:"fa-calculator",
+    color:"icon-blue"
+  },
+  {
+    name:"Discrete Mathematics",
+    desc:"Logic, Sets, Relations and Combinatorics",
+    url:"",
+    progress:0,
+    icon:"fa-shapes",
+    color:"icon-purple"
+  },
+  {
+    name:"Digital Logic",
+    desc:"Boolean Algebra and Digital Circuits",
+    url:"",
+    progress:0,
+    icon:"fa-microchip",
+    color:"icon-cyan"
+  },
+  {
+    name:"Computer Organization",
+    desc:"Architecture, Memory and Processors",
+    url:"",
+    progress:0,
+    icon:"fa-server",
+    color:"icon-orange"
+  },
+  {
+    name:"Programming & Data Structures",
+    desc:"C, Programming, Trees, Stacks and Queues",
+    url:"",
+    progress:0,
+    icon:"fa-code",
+    color:"icon-green"
+  },
+  {
+    name:"Algorithms",
+    desc:"Sorting, Searching, Greedy and Dynamic Programming",
+    url:"",
+    progress:0,
+    icon:"fa-diagram-project",
+    color:"icon-pink"
+  },
+  {
+    name:"Theory of Computation",
+    desc:"Automata, Grammars and Computability",
+    url:"",
+    progress:0,
+    icon:"fa-infinity",
+    color:"icon-purple"
+  },
+  {
+    name:"Compiler Design",
+    desc:"Lexical Analysis and Parsing",
+    url:"",
+    progress:0,
+    icon:"fa-terminal",
+    color:"icon-blue"
+  },
+  {
+    name:"Operating Systems",
+    desc:"Processes, Scheduling and Memory Management",
+    url:"",
+    progress:0,
+    icon:"fa-desktop",
+    color:"icon-green"
+  },
+  {
+    name:"Database Management Systems",
+    desc:"SQL, Normalization and Transactions",
+    url:"",
+    progress:0,
+    icon:"fa-database",
+    color:"icon-orange"
+  },
+  {
+    name:"Computer Networks",
+    desc:"TCP/IP, Routing and Network Protocols",
+    url:"",
+    progress:0,
+    icon:"fa-network-wired",
+    color:"icon-cyan"
+  },
+  {
+    name:"General Aptitude",
+    desc:"Verbal, Quantitative and Analytical Skills",
+    url:"",
+    progress:0,
+    icon:"fa-brain",
+    color:"icon-pink"
+  },
+  {
+    name:"Engineering Sciences / Other",
+    desc:"Additional resources and practice",
+    url:"",
+    progress:0,
+    icon:"fa-book-open",
+    color:"icon-blue"
+  }
+];
+
+let subjects;
+
+try {
+  const stored = localStorage.getItem("gateSubjects");
+  subjects = stored ? JSON.parse(stored) : defaultSubjects;
+  if (!Array.isArray(subjects)) subjects = defaultSubjects;
+} catch(e) {
+  subjects = defaultSubjects;
+}
+
+let editingIndex = -1;
+
+/* RENDER SUBJECTS */
+
+function renderSubjects() {
+
+  const grid = document.getElementById("subjectGrid");
+
+  grid.innerHTML = subjects.map((s,i) => `
+
+    <article class="subject-card">
+
+      <div class="subject-top">
+        <div class="subject-icon ${s.color || 'icon-blue'}">
+          <i class="fa-solid ${s.icon || 'fa-book'}"></i>
+        </div>
+
+        <button class="card-menu" title="Edit subject"
+          onclick="editSubject(${i})">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+      </div>
+
+      <h3>${escapeHTML(s.name)}</h3>
+
+      <p>${escapeHTML(s.desc || "Your dedicated preparation space.")}</p>
+
+      <div class="progress-info">
+        <span>Preparation progress</span>
+        <strong>${Number(s.progress) || 0}%</strong>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill"
+          style="width:${Math.min(100,Math.max(0,Number(s.progress)||0))}%">
+        </div>
+      </div>
+
+      <div class="card-footer">
+
+        ${
+          s.url && isValidUrl(s.url)
+          ? `<a class="open-link" href="${escapeHTML(s.url)}"
+               target="_blank" rel="noopener noreferrer">
+               OPEN WEBSITE <i class="fa-solid fa-arrow-up-right-from-square"></i>
+             </a>`
+          : `<button class="open-link" style="background:none;border:0"
+               onclick="editSubject(${i})">
+               ADD WEBSITE <i class="fa-solid fa-plus"></i>
+             </button>`
+        }
+
+        <button class="edit-link" onclick="deleteSubject(${i})">
+          <i class="fa-regular fa-trash-can"></i>
+        </button>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+  updateStats();
+}
+
+/* SAFE TEXT */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function isValidUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch(e) {
+    return false;
+  }
+}
+
+/* SAVE */
+
+function saveData() {
+  localStorage.setItem("gateSubjects",JSON.stringify(subjects));
+}
+
+function updateStats() {
+
+  const total = subjects.length;
+  const linked = subjects.filter(s=>s.url && isValidUrl(s.url)).length;
+  const completed = subjects.filter(s=>Number(s.progress)>=100).length;
+
+  const average = total
+    ? Math.round(subjects.reduce((sum,s)=>sum+Math.min(100,Math.max(0,Number(s.progress)||0)),0)/total)
+    : 0;
+
+  document.getElementById("totalSubjects").textContent=total;
+  document.getElementById("linkedCount").textContent=linked;
+  document.getElementById("completedCount").textContent=completed;
+  document.getElementById("overallProgress").textContent=average+"%";
+}
+
+/* MODAL */
+
+function openModal() {
+  editingIndex=-1;
+  document.getElementById("modalTitle").textContent="Add Subject Website";
+  document.getElementById("subjectName").value="";
+  document.getElementById("subjectDesc").value="";
+  document.getElementById("subjectUrl").value="";
+  document.getElementById("subjectProgress").value=0;
+  document.getElementById("modalBackdrop").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("show");
+}
+
+function editSubject(i) {
+
+  editingIndex=i;
+  const s=subjects[i];
+
+  document.getElementById("modalTitle").textContent="Edit Subject Website";
+  document.getElementById("subjectName").value=s.name;
+  document.getElementById("subjectDesc").value=s.desc || "";
+  document.getElementById("subjectUrl").value=s.url || "";
+  document.getElementById("subjectProgress").value=s.progress || 0;
+
+  document.getElementById("modalBackdrop").classList.add("show");
+}
+
+/* SAVE SUBJECT */
+
+function saveSubject() {
+
+  const name=document.getElementById("subjectName").value.trim();
+  const desc=document.getElementById("subjectDesc").value.trim();
+  const url=document.getElementById("subjectUrl").value.trim();
+  const progress=Number(document.getElementById("subjectProgress").value);
+
+  if(!name) {
+    alert("Please enter a subject name.");
+    return;
+  }
+
+  if(url && !isValidUrl(url)) {
+    alert("Please enter a valid website URL beginning with http:// or https://");
+    return;
+  }
+
+  if(!Number.isFinite(progress) || progress<0 || progress>100) {
+    alert("Progress must be between 0 and 100.");
+    return;
+  }
+
+  const data={
+    name,desc,url,progress,
+    icon:editingIndex>=0 ? subjects[editingIndex].icon : "fa-book",
+    color:editingIndex>=0 ? subjects[editingIndex].color : "icon-blue"
+  };
+
+  if(editingIndex>=0) {
+    subjects[editingIndex]=data;
+  } else {
+    subjects.push(data);
+  }
+
+  saveData();
+  renderSubjects();
+  closeModal();
+}
+
+/* DELETE */
+
+function deleteSubject(i) {
+
+  if(confirm("Delete "+subjects[i].name+"?")) {
+    subjects.splice(i,1);
+    saveData();
+    renderSubjects();
+  }
+}
+
+/* NAVIGATION */
+
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+function scrollSubjects() {
+  document.getElementById("subjects").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* ACTIVE NAVIGATION */
+
+document.querySelectorAll(".nav-item").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+    item.classList.add("active");
+
+    if(window.innerWidth<=750) {
+      document.getElementById("sidebar").classList.remove("open");
+    }
+  });
+});
+
+/* DATE */
+
+document.getElementById("todayDate").textContent=
+  new Date().toLocaleDateString("en-IN",{
+    weekday:"short",
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  });
+
+/* INITIALIZE */
+
+renderSubjects();
+
+</script>
+</body>
+</html>
